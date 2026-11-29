@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   description:
     "Create professional political posters, festival greetings, event announcements and social media designs with Safri Poster Studio.",
   applicationName: "Safri Poster Studio",
+  verification: {
+    google: "FbsOFlJC4FhRi7hxN_24Viz3CUXperIPUe0WEDs_qo0",
+  },
   keywords: [
     "Safri Poster Studio",
     "SPS Studio",
