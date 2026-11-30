@@ -30,6 +30,16 @@ export default function Home() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!authChecked) return;
+
+    const redirectTimer = window.setTimeout(() => {
+      router.replace(isLoggedIn ? "/dashboard" : "/login");
+    }, 2500);
+
+    return () => window.clearTimeout(redirectTimer);
+  }, [authChecked, isLoggedIn, router]);
+
   async function enableSound() {
     let audio: AudioContext | null = null;
 
@@ -121,18 +131,9 @@ export default function Home() {
           Customize your message, add photos and create posters in your preferred language.
         </p>
 
-        <button
-          type="button"
-          onClick={() => router.push(isLoggedIn ? "/dashboard" : "/login")}
-          className="splash-cta"
-          disabled={!authChecked}
-        >
-          {authChecked
-            ? isLoggedIn
-              ? "Continue to Dashboard"
-              : "Login / Get Started"
-            : "Please wait..."}
-        </button>
+
+
+
 
         <div className="splash-loader" aria-label="Loading">
           <span />
@@ -205,8 +206,8 @@ export default function Home() {
 
         .splash-logo {
           display: grid;
-          width: 118px;
-          height: 118px;
+          width: 82px;
+          height: 82px;
           place-items: center;
           border: 1px solid #f5d58b;
           border-radius: 30px;
@@ -219,8 +220,8 @@ export default function Home() {
 
         .splash-logo-inner {
           display: grid;
-          width: 102px;
-          height: 102px;
+          width: 70px;
+          height: 70px;
           place-items: center;
           border: 1px solid #f8e8b7;
           border-radius: 24px;
@@ -296,23 +297,6 @@ export default function Home() {
           font-size: 14px;
           line-height: 1.7;
           text-align: center;
-        }
-
-        .splash-cta {
-          margin-top: 22px;
-          min-height: 46px;
-          border: 1px solid #f5d58b;
-          border-radius: 999px;
-          padding: 11px 28px;
-          background: linear-gradient(135deg, #f5d58b, #d99a32);
-          color: #111827;
-          font-size: 14px;
-          font-weight: 800;
-        }
-
-        .splash-cta:disabled {
-          cursor: wait;
-          opacity: 0.65;
         }
 
         .splash-loader {
@@ -408,14 +392,14 @@ export default function Home() {
           }
 
           .splash-logo {
-            width: 94px;
-            height: 94px;
+            width: 68px;
+            height: 68px;
             border-radius: 25px;
           }
 
           .splash-logo-inner {
-            width: 80px;
-            height: 80px;
+            width: 56px;
+            height: 56px;
             border-radius: 19px;
             font-size: 32px;
           }
@@ -460,23 +444,6 @@ export default function Home() {
           text-align: center;
         }
 
-        .splash-cta {
-          margin-top: 22px;
-          min-height: 46px;
-          border: 1px solid #f5d58b;
-          border-radius: 999px;
-          padding: 11px 28px;
-          background: linear-gradient(135deg, #f5d58b, #d99a32);
-          color: #111827;
-          font-size: 14px;
-          font-weight: 800;
-        }
-
-        .splash-cta:disabled {
-          cursor: wait;
-          opacity: 0.65;
-        }
-
         .splash-loader {
             margin-top: 24px;
           }
@@ -502,4 +469,3 @@ export default function Home() {
     </main>
   );
 }
-

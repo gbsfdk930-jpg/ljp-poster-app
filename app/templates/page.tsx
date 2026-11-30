@@ -1,6 +1,22 @@
-import Link from "next/link";
+"use client";
 
-const templates = [
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { supabase } from "@/lib/supabase";
+
+type Template = {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  gradient: string;
+  badge: string;
+  category: string;
+  featured: boolean;
+  access: "free" | "pro";
+};
+
+const templates: Template[] = [
   {
     id: "campaign",
     name: "Political Campaign",
@@ -9,6 +25,9 @@ const templates = [
     icon: "📢",
     gradient: "from-red-600 to-red-800",
     badge: "POPULAR",
+    access: "free",
+    category: "Campaign",
+    featured: true,
   },
   {
     id: "meeting",
@@ -18,6 +37,9 @@ const templates = [
     icon: "🎤",
     gradient: "from-blue-600 to-blue-800",
     badge: "EVENT",
+    access: "free",
+    category: "Events",
+    featured: false,
   },
   {
     id: "birthday",
@@ -27,6 +49,9 @@ const templates = [
     icon: "🎂",
     gradient: "from-pink-500 to-pink-700",
     badge: "WISHES",
+    access: "free",
+    category: "Wishes",
+    featured: false,
   },
   {
     id: "festival",
@@ -36,6 +61,9 @@ const templates = [
     icon: "🪔",
     gradient: "from-orange-500 to-red-600",
     badge: "FESTIVAL",
+    access: "free",
+    category: "Festival",
+    featured: false,
   },
   {
     id: "election",
@@ -45,6 +73,9 @@ const templates = [
     icon: "🗳️",
     gradient: "from-purple-600 to-purple-800",
     badge: "ELECTION",
+    access: "free",
+    category: "Election",
+    featured: false,
   },
   {
     id: "professional",
@@ -54,10 +85,76 @@ const templates = [
     icon: "⭐",
     gradient: "from-gray-700 to-gray-900",
     badge: "PRO",
+    access: "pro",
+    category: "Professional",
+    featured: true,
   },
 ];
 
 export default function Templates() {
+  const [isPro, setIsPro] = useState(false);
+  const [dbTemplates, setDbTemplates] = useState<Template[]>([]);
+  const [loadingTemplates, setLoadingTemplates] = useState(true);
+
+  useEffect(() => {
+    const loadAccess = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("subscription_status, trial_ends_at")
+        .eq("id", user.id)
+        .single();
+
+      if (error || !data) return;
+
+      const trialActive =
+        data.subscription_status === "trial" &&
+        new Date(data.trial_ends_at).getTime() > Date.now();
+
+      setIsPro(data.subscription_status === "active" || trialActive);
+    };
+
+    loadAccess();
+  }, []);
+
+  useEffect(() => {
+    const loadTemplates = async () => {
+      try {
+        const { data, error } = await supabase
+          .from("poster_templates")
+          .select("id, name, description, category, is_premium, is_active, template_data")
+          .eq("is_active", true)
+          .order("created_at");
+
+        if (error) {
+          console.error("Error loading templates:", error);
+          return;
+        }
+
+        setDbTemplates((data ?? []).map((item) => ({
+          id: String(item.id),
+          name: item.name || "Untitled Template",
+          description: item.description || "",
+          icon: "T",
+          gradient: item.is_premium ? "from-purple-600 to-purple-800" : "from-red-600 to-red-800",
+          badge: item.is_premium ? "PRO" : "FREE",
+          category: item.category || "General",
+          featured: false,
+          access: item.is_premium ? "pro" : "free",
+        })));
+      } catch (error) {
+        console.error("Error loading templates:", error);
+      } finally {
+        setLoadingTemplates(false);
+      }
+    };
+
+    loadTemplates();
+  }, []);
+  const displayTemplates = loadingTemplates ? [] : (dbTemplates.length > 0 ? dbTemplates : templates);
+
   return (
     <main className="min-h-screen bg-gray-100 p-6">
 
@@ -82,12 +179,26 @@ export default function Templates() {
 
         </div>
 
+
+        {loadingTemplates && (
+          <div className="text-center py-6 text-gray-500">
+            Loading templates...
+          </div>
+        )}
+
+        {!loadingTemplates && displayTemplates.length === 0 && (
+          <div className="text-center py-10 text-gray-500">
+            No templates available right now.
+          </div>
+        )}
         {/* TEMPLATE GRID */}
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
 
-          {templates.map((template) => (
+          {displayTemplates.map((template) => {
+            const isProTemplate = template.access === "pro";
 
+            return (
             <div
               key={template.id}
               className="bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all duration-300"
@@ -160,7 +271,13 @@ export default function Templates() {
                 {/* USE BUTTON */}
 
                 <Link
-                  href={`/create-poster?template=${template.id}`}
+                  href={isProTemplate && !isPro ? "#" : `/create-poster?template=${template.id}`}
+                  onClick={(event) => {
+                    if (isProTemplate && !isPro) {
+                      event.preventDefault();
+                      alert("This is a Pro template. Your trial has ended. Please upgrade to continue.");
+                    }
+                  }}
                   className="block text-center mt-6 bg-red-600 hover:bg-red-700 text-white py-3.5 rounded-xl font-bold text-lg transition"
                 >
                   Use This Template →
@@ -169,8 +286,8 @@ export default function Templates() {
               </div>
 
             </div>
-
-          ))}
+            );
+          })}
 
         </div>
 

@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff4c7"/>
+      <stop offset="45%" stop-color="#f7d978"/>
+      <stop offset="100%" stop-color="#b87916"/>
+    </linearGradient>
+
+    <radialGradient id="glow" cx="50%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#fffbe8" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#fffbe8" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="building" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffdf2"/>
+      <stop offset="100%" stop-color="#e6c56c"/>
+    </linearGradient>
+
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-opacity="0.25"/>
+    </filter>
+
+    <pattern id="stars" width="90" height="90" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="18" r="3" fill="#fff" opacity="0.75"/>
+      <circle cx="65" cy="48" r="2.5" fill="#fff" opacity="0.55"/>
+      <circle cx="40" cy="75" r="2" fill="#fff" opacity="0.65"/>
+    </pattern>
+  </defs>
+
+  <!-- Main background -->
+  <rect width="1080" height="1350" fill="url(#bg)"/>
+
+  <!-- Soft central glow -->
+  <rect width="1080" height="1350" fill="url(#glow)"/>
+
+  <!-- Decorative stars / lights -->
+  <rect width="1080" height="700" fill="url(#stars)" opacity="0.55"/>
+
+  <!-- Top decorative arch -->
+  <path
+    d="M90 420 Q540 80 990 420"
+    fill="none"
+    stroke="#a66b12"
+    stroke-width="12"
+    opacity="0.55"
+  />
+
+  <path
+    d="M125 420 Q540 125 955 420"
+    fill="none"
+    stroke="#fff8dc"
+    stroke-width="8"
+    opacity="0.9"
+  />
+
+  <!-- Gurdwara Sahib -->
+  <g filter="url(#shadow)">
+
+    <!-- Main building -->
+    <rect x="220" y="720" width="640" height="390" rx="18"
+          fill="url(#building)" stroke="#a66b12" stroke-width="8"/>
+
+    <!-- Central dome -->
+    <path
+      d="M365 720
+         Q365 510 540 430
+         Q715 510 715 720 Z"
+      fill="#fffdf5"
+      stroke="#a66b12"
+      stroke-width="8"
+    />
+
+    <!-- Dome golden top -->
+    <path
+      d="M450 505 Q540 425 630 505"
+      fill="none"
+      stroke="#d39b22"
+      stroke-width="18"
+    />
+
+    <!-- Nishan Sahib -->
+    <line x1="540" y1="235" x2="540" y2="475"
+          stroke="#8d5b0b" stroke-width="10"/>
+
+    <path
+      d="M548 255
+         Q620 275 685 255
+         L685 335
+         Q620 355 548 335 Z"
+      fill="#e21b23"
+      stroke="#9c1116"
+      stroke-width="5"
+    />
+
+    <!-- Khanda symbol -->
+    <g transform="translate(615 295) scale(0.55)"
+       fill="none"
+       stroke="#fff4c7"
+       stroke-width="10"
+       stroke-linecap="round">
+      <circle cx="0" cy="0" r="42"/>
+      <path d="M0 -75 L0 75"/>
+      <path d="M-70 0 Q-50 -55 0 -70"/>
+      <path d="M70 0 Q50 -55 0 -70"/>
+      <path d="M-45 45 Q-75 75 -90 105"/>
+      <path d="M45 45 Q75 75 90 105"/>
+    </g>
+
+    <!-- Dome finial -->
+    <circle cx="540" cy="420" r="14" fill="#d49a1d"/>
+    <path d="M540 420 L540 380" stroke="#d49a1d" stroke-width="8"/>
+
+    <!-- Side domes -->
+    <path
+      d="M235 720 Q235 625 300 590 Q365 625 365 720"
+      fill="#fffdf5"
+      stroke="#a66b12"
+      stroke-width="7"
+    />
+
+    <path
+      d="M715 720 Q715 625 780 590 Q845 625 845 720"
+      fill="#fffdf5"
+      stroke="#a66b12"
+      stroke-width="7"
+    />
+
+    <!-- Main entrance -->
+    <path
+      d="M430 1110 L430 900
+         Q430 800 540 800
+         Q650 800 650 900
+         L650 1110 Z"
+      fill="#d9b04f"
+      stroke="#a66b12"
+      stroke-width="8"
+    />
+
+    <!-- Door -->
+    <path
+      d="M470 1110 L470 925
+         Q470 850 540 850
+         Q610 850 610 925
+         L610 1110 Z"
+      fill="#7b4b15"
+      stroke="#5a350e"
+      stroke-width="6"
+    />
+
+    <!-- Door highlights -->
+    <line x1="540" y1="860" x2="540" y2="1100"
+          stroke="#e7c46a" stroke-width="5"/>
+
+    <!-- Windows -->
+    <g fill="#7b4b15" stroke="#a66b12" stroke-width="5">
+      <rect x="270" y="820" width="95" height="120" rx="45"/>
+      <rect x="715" y="820" width="95" height="120" rx="45"/>
+    </g>
+
+    <!-- Building pillars -->
+    <g fill="#fffaf0" stroke="#b17a1c" stroke-width="4">
+      <rect x="260" y="730" width="45" height="380"/>
+      <rect x="335" y="730" width="45" height="380"/>
+      <rect x="700" y="730" width="45" height="380"/>
+      <rect x="775" y="730" width="45" height="380"/>
+    </g>
+  </g>
+
+  <!-- Golden foreground -->
+  <path
+    d="M0 1080 Q270 1010 540 1080 Q810 1150 1080 1060 L1080 1350 L0 1350 Z"
+    fill="#8f5b12"
+    opacity="0.75"
+  />
+
+  <!-- Decorative lamps -->
+  <g>
+    <g transform="translate(125 1070)">
+      <path d="M-35 0 Q0 35 35 0" fill="#e2a62c"/>
+      <ellipse cx="0" cy="-8" rx="28" ry="10" fill="#ffd85c"/>
+      <path d="M0 -15 Q-8 -38 0 -55 Q8 -38 0 -15"
+            fill="#fff3a1"/>
+    </g>
+
+    <g transform="translate(955 1070)">
+      <path d="M-35 0 Q0 35 35 0" fill="#e2a62c"/>
+      <ellipse cx="0" cy="-8" rx="28" ry="10" fill="#ffd85c"/>
+      <path d="M0 -15 Q-8 -38 0 -55 Q8 -38 0 -15"
+            fill="#fff3a1"/>
+    </g>
+  </g>
+
+  <!-- Bottom golden glow -->
+  <ellipse cx="540" cy="1190" rx="420" ry="120"
+           fill="#ffd85c" opacity="0.28"/>
+
+  <!-- Subtle frame -->
+  <rect x="18" y="18" width="1044" height="1314"
+        rx="28" fill="none"
+        stroke="#fff3bf" stroke-width="10"
+        opacity="0.85"/>
+</svg>

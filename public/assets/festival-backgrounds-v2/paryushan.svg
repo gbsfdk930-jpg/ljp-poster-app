@@ -1,0 +1,35 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#78350F"/>
+      <stop offset="55%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity=".25"/>
+      <stop offset="100%" stop-color="#FEF3C7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#bg)"/>
+  <rect x="24" y="24" width="1032" height="1302" rx="24" fill="none" stroke="#FEF3C7" stroke-width="4"/>
+  <rect x="42" y="42" width="996" height="1266" rx="18" fill="none" stroke="#FEF3C7" stroke-width="1.5" opacity=".6"/>
+  <ellipse cx="540" cy="260" rx="520" ry="300" fill="url(#glow)"/>
+  <ellipse cx="540" cy="1090" rx="520" ry="300" fill="url(#glow)"/>
+  <g fill="none" stroke="#FEF3C7" stroke-width="3" opacity=".7">
+    <circle cx="105" cy="115" r="35"/><circle cx="105" cy="115" r="20"/>
+    <path d="M105 65 V165 M55 115 H155 M70 80 L140 150 M140 80 L70 150"/>
+    <circle cx="975" cy="115" r="35"/><circle cx="975" cy="115" r="20"/>
+    <path d="M975 65 V165 M925 115 H1025 M940 80 L1010 150 M1010 80 L940 150"/>
+    <circle cx="105" cy="1235" r="35"/><circle cx="105" cy="1235" r="20"/>
+    <path d="M105 1185 V1285 M55 1235 H155 M70 1200 L140 1270 M140 1200 L70 1270"/>
+    <circle cx="975" cy="1235" r="35"/><circle cx="975" cy="1235" r="20"/>
+    <path d="M975 1185 V1285 M925 1235 H1025 M940 1200 L1010 1270 M1010 1200 L940 1270"/>
+    <path d="M40 210 Q540 290 1040 210 M40 1140 Q540 1060 1040 1140"/>
+  </g>
+  <g fill="#FEF3C7" opacity=".75">
+    <path d="M540 55 l12 20 -12 20 -12 -20 Z"/>
+    <path d="M540 1255 l12 20 -12 20 -12 -20 Z"/>
+    <circle cx="240" cy="95" r="5"/><circle cx="840" cy="95" r="5"/>
+    <circle cx="240" cy="1255" r="5"/><circle cx="840" cy="1255" r="5"/>
+  </g>
+</svg>

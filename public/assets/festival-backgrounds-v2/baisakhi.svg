@@ -1,0 +1,40 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14532D"/>
+      <stop offset="55%" stop-color="#CA8A04"/>
+      <stop offset="100%" stop-color="#14532D"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#bg)"/>
+  <rect x="24" y="24" width="1032" height="1302" rx="24" fill="none" stroke="#FEF08A" stroke-width="4" opacity=".9"/>
+  <rect x="40" y="40" width="1000" height="1270" rx="18" fill="none" stroke="#FEF08A" stroke-width="1.5" opacity=".55"/>
+  <path d="M40 250 Q250 100 470 250 T1040 250 L1040 40 L40 40 Z" fill="url(#glow)"/>
+  <path d="M40 1080 Q250 1230 470 1080 T1040 1080 L1040 1310 L40 1310 Z" fill="url(#glow)"/>
+  <g fill="none" stroke="#FEF08A" stroke-width="3" opacity=".72">
+    <circle cx="105" cy="115" r="35"/>
+    <circle cx="105" cy="115" r="20"/>
+    <path d="M105 65 V165 M55 115 H155 M70 80 L140 150 M140 80 L70 150"/>
+    <circle cx="975" cy="115" r="35"/>
+    <circle cx="975" cy="115" r="20"/>
+    <path d="M975 65 V165 M925 115 H1025 M940 80 L1010 150 M1010 80 L940 150"/>
+    <circle cx="105" cy="1235" r="35"/>
+    <circle cx="105" cy="1235" r="20"/>
+    <path d="M105 1185 V1285 M55 1235 H155 M70 1200 L140 1270 M140 1200 L70 1270"/>
+    <circle cx="975" cy="1235" r="35"/>
+    <circle cx="975" cy="1235" r="20"/>
+    <path d="M975 1185 V1285 M925 1235 H1025 M940 1200 L1010 1270 M1010 1200 L940 1270"/>
+  </g>
+  <g fill="#FEF08A" opacity=".65">
+    <circle cx="245" cy="95" r="5"/><circle cx="835" cy="95" r="5"/>
+    <circle cx="245" cy="1255" r="5"/><circle cx="835" cy="1255" r="5"/>
+    <path d="M540 55 l10 18 -10 18 -10 -18 Z"/>
+    <path d="M540 1259 l10 18 -10 18 -10 -18 Z"/>
+  </g>
+  <path d="M40 190 Q540 270 1040 190" fill="none" stroke="#FEF08A" stroke-width="2" opacity=".45"/>
+  <path d="M40 1160 Q540 1080 1040 1160" fill="none" stroke="#FEF08A" stroke-width="2" opacity=".45"/>
+</svg>
