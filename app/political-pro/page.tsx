@@ -957,7 +957,7 @@ const imageResult = await imageResponse.json();
       <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-7 sm:py-8">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.18em] text-[#B96A12]">SAFRI Â· POLITICAL PRO WORKSPACE</p>
+            <p className="text-xs font-black uppercase tracking-[0.18em] text-[#B96A12]">SAFRI · POLITICAL PRO WORKSPACE</p>
             <h1 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">Create your political poster</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">Build a campaign, joining or meeting poster with your own photos, message and details. Preview changes live.</p>
           </div>
@@ -967,7 +967,7 @@ const imageResult = await imageResponse.json();
         <section className="mb-6 rounded-2xl border border-amber-200 bg-white p-4 shadow-sm sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-black text-slate-900">Daily Poster â€“ Political Pro</h2>
+              <h2 className="text-base font-black text-slate-900">Daily Poster – Political Pro</h2>
               <p className="mt-1 text-xs leading-5 text-slate-500">
                 Daily poster is optional. Enable it only when you want to participate.
               </p>
