@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import Link from "next/link";
@@ -418,47 +418,7 @@ export default function Dashboard() {
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-
-              <Link
-                href="/profile"
-                className="group flex min-h-32 items-center gap-4 rounded-2xl border border-indigo-100/80 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-900/5 sm:p-6"
-              >
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-indigo-50 text-lg font-black text-indigo-700">
-                  ME
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-extrabold text-gray-900">
-                    {t("myProfile")}
-                  </span>
-                  <span className="mt-1 block text-sm leading-5 text-gray-500">
-                    {t("myProfileDesc")}
-                  </span>
-                </span>
-                <span className="text-xl text-gray-400 transition group-hover:translate-x-1">
-                  &rarr;
-                </span>
-              </Link>
-              <Link
-                href="/templates"
-                className="group flex min-h-32 items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-slate-900/5 sm:p-6"
-              >
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-2xl">
-                  🖼️
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-extrabold text-gray-900">
-                    {t("posterTemplates")}
-                  </span>
-                  <span className="mt-1 block text-sm leading-5 text-gray-500">
-                    {t("exploreTemplates")}
-                  </span>
-                </span>
-                <span className="text-xl text-gray-400 transition group-hover:translate-x-1">
-                  →
-                </span>
-              </Link>
-
-              <Link
+<Link
                 href="/political-pro"
                 className="group flex min-h-32 items-center gap-4 rounded-2xl border border-amber-200/70 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-amber-400 hover:shadow-xl hover:shadow-amber-900/5 sm:p-6"
               >
