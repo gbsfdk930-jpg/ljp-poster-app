@@ -1,7 +1,7 @@
 import OpenAI from "openai";
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
-import { PDFParse } from "pdf-parse";
+
 import { createWorker } from "tesseract.js";
 import { join } from "node:path";
 
@@ -252,7 +252,11 @@ async function verifyOfficialPage(
     let pageText = "";
 
     if (isPdf) {
-      const parser = new PDFParse({ data: bytes });
+      const parser = (await (async () => {
+        const { CanvasFactory } = await import("pdf-parse/worker");
+        const { PDFParse } = await import("pdf-parse");
+        return new PDFParse({ data: bytes, CanvasFactory });
+      })());
 
       try {
         const parsed = await parser.getText({ first: 20 });
